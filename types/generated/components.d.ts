@@ -1,5 +1,19 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BlogTag extends Struct.ComponentSchema {
+  collectionName: 'components_blog_tags';
+  info: {
+    displayName: 'Tag';
+  };
+  attributes: {
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+  };
+}
+
 export interface BookingChildrenSeat extends Struct.ComponentSchema {
   collectionName: 'components_booking_children_seats';
   info: {
@@ -165,6 +179,7 @@ export interface VehicleTypeVehiclePrices extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'blog.tag': BlogTag;
       'booking.children-seat': BookingChildrenSeat;
       'route.country': RouteCountry;
       'route.destination': RouteDestination;
