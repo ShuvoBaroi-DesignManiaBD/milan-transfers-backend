@@ -13,6 +13,8 @@ module.exports = ({ env }) => {
         host: env('DATABASE_HOST', 'localhost'),
         port: env.int('DATABASE_PORT', 3306),
         database: env('DATABASE_NAME', 'strapi'),
+        connectTimeout: env.int('DATABASE_CONNECT_TIMEOUT', 10000),
+        compress: env.bool('DATABASE_COMPRESS', false),
         user: env('DATABASE_USERNAME', 'strapi'),
         password: env('DATABASE_PASSWORD', 'strapi'),
         ssl: env.bool('DATABASE_SSL', false) && {

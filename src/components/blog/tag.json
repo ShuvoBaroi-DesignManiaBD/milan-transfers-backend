@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_blog_tags",
+  "info": {
+    "displayName": "Tag"
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 60
+    }
+  }
+}
